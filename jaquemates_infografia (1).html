@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAQUEMATES - Currículo y Pedagogía en la Era Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #0f3460;
+            --highlight: #e94560;
+            --gold: #f4d03f;
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --gradient-5: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --gradient-6: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--primary);
+            color: var(--white);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes chessMove {
+            0% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(10px) rotate(5deg); }
+            50% { transform: translateX(0) rotate(0deg); }
+            75% { transform: translateX(-10px) rotate(-5deg); }
+            100% { transform: translateX(0) rotate(0deg); }
+        }
+
+        .animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .animate.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: var(--gradient-1);
+            position: relative;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="50" font-size="80" fill="rgba(255,255,255,0.03)">♔♕♖♗♘♙</text></svg>') repeat;
+            animation: rotate 120s linear infinite;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+            display: block;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .hero-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .chess-piece {
+            font-size: 3rem;
+            animation: chessMove 3s ease-in-out infinite;
+            margin: 1rem 0;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: float 2s ease-in-out infinite;
+            cursor: pointer;
+        }
+
+        /* Navegación */
+        .nav-dots {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .nav-dot.active {
+            background: var(--gold);
+            transform: scale(1.3);
+            border-color: var(--white);
+        }
+
+        .nav-dot:hover {
+            background: var(--highlight);
+        }
+
+        /* Secciones */
+        .section {
+            padding: 5rem 2rem;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: var(--gold);
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: 800;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(244, 208, 63, 0.4);
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-question {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            font-weight: 300;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-3);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--gold);
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            opacity: 0.85;
+        }
+
+        /* Colores de sección */
+        .section-1 { background: var(--gradient-1); }
+        .section-2 { background: var(--gradient-2); }
+        .section-3 { background: var(--gradient-3); }
+        .section-4 { background: var(--gradient-4); }
+        .section-5 { background: var(--gradient-5); }
+        .section-6 { background: var(--gradient-6); color: var(--primary); }
+
+        .section-6 .card {
+            background: rgba(0,0,0,0.05);
+            border-color: rgba(0,0,0,0.1);
+            color: var(--primary);
+        }
+
+        .section-6 .card h3 {
+            color: var(--accent);
+        }
+
+        /* Stats */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--gold);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        /* Quote */
+        .quote-block {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-left: 4px solid var(--gold);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 0 15px 15px 0;
+            font-style: italic;
+            font-size: 1.1rem;
+            position: relative;
+        }
+
+        .quote-block::before {
+            content: '"';
+            font-size: 4rem;
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            opacity: 0.3;
+            font-family: serif;
+        }
+
+        .quote-author {
+            display: block;
+            margin-top: 1rem;
+            font-weight: 600;
+            color: var(--gold);
+            font-style: normal;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: rgba(255,255,255,0.3);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+
+        .timeline-content {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 15px;
+            max-width: 400px;
+            position: relative;
+            margin: 0 2rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--gold);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 4px solid var(--primary);
+            z-index: 2;
+        }
+
+        /* Interactive Accordion */
+        .accordion {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .accordion-item {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .accordion-header {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .accordion-header:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .accordion-header h3 {
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s;
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .accordion-item.active .accordion-body {
+            max-height: 500px;
+        }
+
+        .accordion-content {
+            padding: 0 1.5rem 1.5rem;
+            opacity: 0.9;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer h2 {
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-dots {
+                display: none;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-left: 50px;
+                padding-right: 0;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .hero-meta {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--highlight);
+        }
+
+        /* Partículas decorativas */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Partículas decorativas -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navegación -->
+    <nav class="nav-dots">
+        <div class="nav-dot active" data-section="hero" title="Inicio"></div>
+        <div class="nav-dot" data-section="section1" title="Equidad Social"></div>
+        <div class="nav-dot" data-section="section2" title="Desafíos"></div>
+        <div class="nav-dot" data-section="section3" title="Tecnología"></div>
+        <div class="nav-dot" data-section="section4" title="Identidades"></div>
+        <div class="nav-dot" data-section="section5" title="Viaje"></div>
+        <div class="nav-dot" data-section="footer" title="Conclusiones"></div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-chess"></i> Experiencia Significativa Inspiradora
+            </div>
+            <div class="chess-piece">♔</div>
+            <h1>JAQUEMATES <span>Currículo y Pedagogía en la Era Digital</span></h1>
+            <p class="hero-subtitle">
+                Uso pedagógico del ajedrez en Primaria | Pedagogía Digital UNESCO 2025
+            </p>
+            <div class="hero-meta">
+                <div class="hero-meta-item">
+                    <i class="fas fa-school"></i>
+                    <span>Colegio San Juan de la Cruz, León</span>
+                </div>
+                <div class="hero-meta-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>INTEF - Ministerio de Educación</span>
+                </div>
+                <div class="hero-meta-item">
+                    <i class="fas fa-chess-knight"></i>
+                    <span>UNESCO ICT-CFT v3</span>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator" onclick="document.getElementById('section1').scrollIntoView({behavior: 'smooth'})">
+            <i class="fas fa-chevron-down" style="font-size: 2rem; opacity: 0.7;"></i>
+        </div>
+    </section>
+
+    <!-- Sección 1: Equidad Social -->
+    <section class="section section-1" id="section1">
+        <div class="section-container">
+            <div class="section-header animate">
+                <div class="section-number">1</div>
+                <h2 class="section-title">Equidad Social y Bien Común</h2>
+                <p class="section-question">¿Cómo una propuesta curricular contribuye a la equidad social y el bien común?</p>
+            </div>
+
+            <div class="stats-container animate">
+                <div class="stat-item">
+                    <span class="stat-number">347</span>
+                    <span class="stat-label">Estudiantes</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">22</span>
+                    <span class="stat-label">Docentes</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">10</span>
+                    <span class="stat-label">Docentes Implicados</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Años de Trayectoria</span>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card animate">
+                    <div class="card-icon">🎯</div>
+                    <h3>Atención a la Diversidad</h3>
+                    <p>JaqueMates contempla la atención a la diversidad con el apoyo del Departamento de Orientación, atendiendo las necesidades educativas partiendo de la realidad concreta de cada estudiante.</p>
+                </div>
+                <div class="card animate">
+                    <div class="card-icon">🤝</div>
+                    <h3>Trabajo Cooperativo</h3>
+                    <p>La agrupación es flexible: individual, parejas, grupo reducido o grupo aula. Se fomenta el aprendizaje cooperativo promoviendo la inclusión social.</p>
+                </div>
+                <div class="card animate">
+                    <div class="card-icon">📈</div>
+                    <h3>Currículo Ascendente</h3>
+                    <p>El proyecto parte del currículo ascendente: se nutre de las necesidades, problemas y potencialidades del contexto educativo para convertirlas en proyectos de investigación curricular.</p>
+                </div>
+                <div class="card animate">
+                    <div class="card-icon">⭐</div>
+                    <h3>Programa de Enriquecimiento</h3>
+                    <p>Complementa el Programa de Enriquecimiento Curricular destinado al alumnado talentoso y de altas capacidades, ofreciendo una vía de desarrollo integral.</p>
+                </div>
+            </div>
+
+            <div class="quote-block animate">
+                La educación mediante el ajedrez debe ser la educación de pensar por sí mismo
+                <span class="quote-author">— Dr. Emanuel Lasker</span>
+            </div>
+
+            <div class="cards-grid" style="margin-top: 2rem;">
+                <div class="card animate">
+                    <div class="card-icon">💪</div>
+                    <h3>Esfuerzo y Superación</h3>
+                    <p>Promoción del esfuerzo y superación personal frente a la competitividad</p>
+                </div>
+                <div class="card animate">
+                    <div class="card-icon">🤲</div>
+                    <h3>Respeto y Normas</h3>
+                    <p>Respeto a los compañeros y normas de conducta básicas</p>
+                </div>
+                <div class="card animate">
+                    <div class="card-icon">🧠</div>
+                    <h3>Reflexión y Control</h3>
+                    <p>Reflexión, concentración y control de impulsos</p>
+                </div>
+                <div class="card animate">
+                    <div class="card-icon">👨‍👩‍👧‍👦</div>
+                    <h3>Participación Familiar</h3>
+                    <p>Participación y colaboración de las familias en el proceso educativo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 2: Desafíos -->
+    <section class="section section-2" id="section2">
+        <div class="section-container">
+            <div class="section-header animate">
+                <div class="section-number">2</div>
+                <h2 class="section-title">Desafíos de Implementación</h2>
+                <p class="section-question">¿Qué desafíos anticipan en la implementación de currículos integradores de ASE y pedagogías digitales?</p>
+            </div>
+
+            <div class="accordion animate">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3><i class="fas fa-chalkboard-teacher"></i> Formación Docente</h3>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            Necesidad de formación previa del equipo docente en ajedrez educativo. Diez docentes han requerido un proceso de capacitación antes de la implantación del proyecto.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3><i class="fas fa-exchange-alt"></i> Resistencia al Cambio</h3>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            Cambio metodológico desde enfoques tradicionales hacia pedagogías disruptivas que requieren replantear prácticas establecidas.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3><i class="fas fa-users-cog"></i> Coordinación de Equipos</h3>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            Requiere alta coordinación entre profesorado implicado, dirección del centro y departamento de orientación.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3><i class="fas fa-door-open"></i> Adaptación de Espacios</h3>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            Necesidad de aulas específicas, espacios interactivos y infraestructura tecnológica adecuada para el desarrollo del proyecto.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3><i class="fas fa-laptop"></i> Brecha Digital</h3>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            Disponibilidad de recursos tecnológicos y acceso equitativo. El centro certifica nivel 5 Excelente TIC de la Consejería de Educación.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3><i class="fas fa-clipboard-check"></i> Evaluación de Competencias</h3>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            Diseño de criterios y estándares de evaluación para competencias transversales adquiridas mediante el ajedrez.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quote-block animate" style="margin-top: 3rem;">
+                Las pedagogías disruptivas requieren superar los límites físicos y organizativos del aula, uniendo contextos formales e informales de aprendizaje.
+                <span class="quote-author">— Gros (2015)</span>
+            </div>
+
+            <div class="cards-grid" style="margin-top: 2rem;">
+                <div class="card animate">
+                    <div class="card-icon">❤️</div>
+                    <h3>Factor Humano</h3>
+                    <p>Buscar alianzas entre profesorado y dirección. "Vale muchísimo más querer que poder."</p>
+                </div>
+                <div class="card animate">
+                    <div class="card-icon">📚</div>
+                    <h3>Factor Formativo</h3>
+                    <p>Formación básica en ajedrez educativo, no competitivo. Ambos conceptos se fusionan naturalmente en el aula.</p>
+                </div>
+                <div class="card animate">
+                    <div class="card-icon">🛠️</div>
+                    <h3>Recursos Disponibles</h3>
+                    <p>Lichess, Chess.com, 123 Ajedrez, apps gratuitas, cuadernillos educativos y materiales digitales.</p>
+                </div>
+                <div class="card animate">
+                    <div class="card-icon">📊</div>
+                    <h3>Evaluación Continua</h3>
+                    <p>Rúbricas de auto y co-evaluación, cuaderno de aula, resolución de retos y portafolio de ajedrez.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 3: Tecnología -->
+    <section class="section section-3" id="section3">
+        <div class="section-container">
+            <div class="section-header animate">
+                <div class="section-number">3</div>
+                <h2 class="section-title">Repensando la Educación Tecnológica</h2>
+                <p class="section-question">¿Cómo se está repensando la educación con relación a las nuevas tendencias tecnológicas?</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card animate">
+                    <div class="card-icon">📱</div>
+                    <h3>TIC en JaqueMates</h3>
+                    <p>iPads en todas las aulas, programa One to One con Chromebook desde 5º EP, apps como Lichess, Chess.com, y tablero digital en el espacio interactivo Ágora.</p>
+                </div>
+                <div class="card animate">
+                    <div class="card-icon">🔄</div>
+                    <h3>Aula Invertida</h3>
+                    <p>El flipped classroom propone invertir el orden tradicional: los estudiantes revisan contenidos teóricos en casa y en clase resuelven dudas y trabajan colaborativamente.</p>
+                </div>
+                <div class="card animate">
+                    <div class="card-icon">🌐</div>
+                    <h3>Pedagogía Digital UNESCO 2025</h3>
+                    <p>El Marco de Competencias TIC para Docentes (ICT-CFT) v3 establece 18 competencias organizadas en 6 aspectos y 3 niveles de desarrollo.</p>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 3rem;">
+                <div class="animate" style="text-align: center; padding: 2rem;">
+                    <div style="font-size: 4rem; font-weight: 800; color: var(--gold);">6</div>
+                    <div style="font-size: 1.2rem; margin-top: 0.5rem;">Aspectos</div>
+                </div>
+                <div class="animate" style="text-align: center; padding: 2rem;">
+                    <div style="font-size: 4rem; font-weight: 800; color: var(--gold);">18</div>
+                    <div style="font-size: 1.2rem; margin-top: 0.5rem;">Competencias</div>
+                </div>
+                <div class="animate" style="text-align: center; padding: 2rem;">
+                    <div style="font-size: 4rem; font-weight: 800; color: var(--gold);">3</div>
+                    <div style="font-size: 1.2rem; margin-top: 0.5rem;">Niveles</div>
+                </div>
+            </div>
+
+            <div class="cards-grid" style="margin-top: 3rem;">
+                <div class="card animate">
+                    <div class="card-icon">🎯</div>
+                    <h3>Nivel 1: Adquisición</h3>
+                    <p>Conocimiento básico de TIC y herramientas digitales fundamentales.</p>
+                </div>
+                <div class="card animate">
+                    <div class="card-icon">💡</div>
+                    <h3>Nivel 2: Profundización</h3>
+                    <p>Integración de las TIC en el currículo y práctica docente diaria.</p>
+                </div>
+                <div class="card animate">
+                    <div class="card-icon">🚀</div>
+                    <h3>Nivel 3: Creación</h3>
+                    <p>Innovación, liderazgo y creación de nuevos recursos y metodologías.</p>
+                </div>
+            </div>
+
+            <div class="quote-block animate" style="margin-top: 3rem;">
+                El docente orienta, el estudiante investiga con la Web y la Internet.
+                <span class="quote-author">— Bergmann y Sams</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 4: Identidades -->
+    <section class="section section-4" id="section4">
+        <div class="section-container">
+            <div class="section-header animate">
+                <div class="section-number">4</div>
+                <h2 class="section-title">Identidades de Aprendizaje Promovidas</h2>
+                <p class="section-question">¿Qué tipo de identidades de aprendizaje se promueven y cómo se organizan?</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card animate">
+                    <div class="card-icon">🧠</div>
+                    <h3>Pensador Crítico</h3>
+                    <p>Resolución de problemas ajedrecísticos, análisis de estrategias, deducción e inferencia. El estudiante piensa por sí mismo ante cada reto.</p>
+                </div>
+                <div class="card animate">
+                    <div class="card-icon">✨</div>
+                    <h3>Creador</h3>
+                    <p>Mapas mentales, retos originales, problemas para compañeros, biografías de personajes. Creatividad frente a la rutina.</p>
+                </div>
+                <div class="card animate">
+                    <div class="card-icon">🤝</div>
+                    <h3>Colaborador</h3>
+                    <p>Trabajo cooperativo, co-evaluación, resolución de retos en grupo. Aprendizaje colaborativo en parejas y equipos.</p>
+                </div>
+                <div class="card animate">
+                    <div class="card-icon">💻</div>
+                    <h3>Ciudadano Digital</h3>
+                    <p>Uso responsable de TIC, participación en plataformas online, ciudadanía digital crítica y consciente.</p>
+                </div>
+                <div class="card animate">
+                    <div class="card-icon">📖</div>
+                    <h3>Aprendiz Autónomo</h3>
+                    <p>Portafolio personal, autoevaluación, retos para casa. Autogestión del aprendizaje y metacognición.</p>
+                </div>
+                <div class="card animate">
+                    <div class="card-icon">❤️</div>
+                    <h3>Ser Emocionalmente Inteligente</h3>
+                    <p>Control de impulsos, concentración, respeto, esfuerzo. Inteligencia emocional desarrollada mediante el juego.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 4rem;">
+                <h3 style="text-align: center; font-size: 1.8rem; margin-bottom: 2rem; color: var(--gold);">Pedagogías Disruptivas en Acción</h3>
+                <div class="cards-grid">
+                    <div class="card animate">
+                        <div class="card-icon">🎮</div>
+                        <h3>Aprendizaje Basado en Juegos</h3>
+                        <p>El ajedrez como "gancho" del aprendizaje significativo. El estudiante se engancha cuando los escenarios tienen sentido y significado.</p>
+                    </div>
+                    <div class="card animate">
+                        <div class="card-icon">📋</div>
+                        <h3>Aprendizaje por Proyectos</h3>
+                        <p>Integración con otras materias: Inglés, Lengua, Plástica, Educación Física. Proyectos interdisciplinares que articulan el conocimiento.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem; text-align: center;">
+                <div style="display: inline-flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                    <span style="background: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">Aprendizaje ubicuo</span>
+                    <span style="background: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">Aprendizaje sin costuras</span>
+                    <span style="background: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">Aprendizaje colaborativo</span>
+                    <span style="background: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">Aprendizaje cooperativo</span>
+                    <span style="background: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">Aprendizaje significativo</span>
+                    <span style="background: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">Aprendizaje rizomático</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 5: Viaje del Aprendizaje -->
+    <section class="section section-5" id="section5">
+        <div class="section-container">
+            <div class="section-header animate">
+                <div class="section-number">♟</div>
+                <h2 class="section-title">El Viaje del Aprendizaje</h2>
+                <p class="section-question">Desde el Peón hasta el Rey - Proceso de aprendizaje en JaqueMates</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item animate">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3 style="color: var(--gold); margin-bottom: 0.5rem;">♙ Introducción</h3>
+                        <p>Movimientos básicos, reglas del juego, primeros retos simples</p>
+                        <span style="display: inline-block; margin-top: 0.5rem; background: rgba(255,255,255,0.2); padding: 0.2rem 0.8rem; border-radius: 10px; font-size: 0.8rem;">Concentración</span>
+                    </div>
+                </div>
+                <div class="timeline-item animate">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3 style="color: var(--gold); margin-bottom: 0.5rem;">♘ Desarrollo</h3>
+                        <p>Estrategias, tácticas, resolución de problemas complejos</p>
+                        <span style="display: inline-block; margin-top: 0.5rem; background: rgba(255,255,255,0.2); padding: 0.2rem 0.8rem; border-radius: 10px; font-size: 0.8rem;">Razonamiento</span>
+                    </div>
+                </div>
+                <div class="timeline-item animate">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3 style="color: var(--gold); margin-bottom: 0.5rem;">♗ Aplicación</h3>
+                        <p>Integración con otras materias, proyectos interdisciplinarios</p>
+                        <span style="display: inline-block; margin-top: 0.5rem; background: rgba(255,255,255,0.2); padding: 0.2rem 0.8rem; border-radius: 10px; font-size: 0.8rem;">Creatividad</span>
+                    </div>
+                </div>
+                <div class="timeline-item animate">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3 style="color: var(--gold); margin-bottom: 0.5rem;">♖ Consolidación</h3>
+                        <p>Trabajo cooperativo, co-evaluación, liderazgo en equipo</p>
+                        <span style="display: inline-block; margin-top: 0.5rem; background: rgba(255,255,255,0.2); padding: 0.2rem 0.8rem; border-radius: 10px; font-size: 0.8rem;">Colaboración</span>
+                    </div>
+                </div>
+                <div class="timeline-item animate">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3 style="color: var(--gold); margin-bottom: 0.5rem;">♕ Creación</h3>
+                        <p>Diseño de retos, mapas mentales, producción de contenido digital</p>
+                        <span style="display: inline-block; margin-top: 0.5rem; background: rgba(255,255,255,0.2); padding: 0.2rem 0.8rem; border-radius: 10px; font-size: 0.8rem;">Innovación</span>
+                    </div>
+                </div>
+                <div class="timeline-item animate">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3 style="color: var(--gold); margin-bottom: 0.5rem;">♔ Maestría</h3>
+                        <p>Ciudadano digital crítico, aprendiz autónomo, ser integral</p>
+                        <span style="display: inline-block; margin-top: 0.5rem; background: rgba(255,255,255,0.2); padding: 0.2rem 0.8rem; border-radius: 10px; font-size: 0.8rem;">Transformación</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-container animate" style="margin-top: 3rem;">
+                <div class="stat-item">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">Años de Desarrollo</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">10</span>
+                    <span class="stat-label">Docentes Implicados</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Infantil y Primaria</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Conclusiones -->
+    <section class="footer" id="footer">
+        <div class="footer-content">
+            <h2 style="font-size: 2.5rem; margin-bottom: 2rem;">Conclusiones y Reflexiones Finales</h2>
+
+            <div class="cards-grid" style="margin-bottom: 3rem;">
+                <div class="card animate" style="background: rgba(255,255,255,0.05);">
+                    <div class="card-icon">🔗</div>
+                    <h3>Integración Curricular</h3>
+                    <p>JaqueMates como modelo de integración entre currículo tradicional y pedagogías disruptivas, demostrando que el ajedrez puede ser una herramienta transversal efectiva.</p>
+                </div>
+                <div class="card animate" style="background: rgba(255,255,255,0.05);">
+                    <div class="card-icon">🌍</div>
+                    <h3>Bien Común</h3>
+                    <p>El ajedrez como herramienta para el bien común, promoviendo valores de respeto, cooperación, esfuerzo personal y equidad social en contextos diversos.</p>
+                </div>
+                <div class="card animate" style="background: rgba(255,255,255,0.05);">
+                    <div class="card-icon">⚡</div>
+                    <h3>Tecnología como Facilitadora</h3>
+                    <p>La tecnología como facilitadora de equidad, democratizando el acceso al conocimiento y permitiendo experiencias de aprendizaje personalizadas.</p>
+                </div>
+                <div class="card animate" style="background: rgba(255,255,255,0.05);">
+                    <div class="card-icon">👥</div>
+                    <h3>Ciudadanos Digitales</h3>
+                    <p>Formación de ciudadanos digitales críticos y creativos, capaces de pensar por sí mismos y utilizar la tecnología con responsabilidad.</p>
+                </div>
+            </div>
+
+            <div class="quote-block animate" style="max-width: 700px; margin: 0 auto 3rem;">
+                El ajedrez es un mundo mágico. Ánimo, vívelo, disfrútalo.
+                <span class="quote-author">— Llamado a la acción para docentes</span>
+            </div>
+
+            <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                <p style="opacity: 0.7; margin-bottom: 1rem;">JaqueMates, Experiencia Educativa Inspiradora INTEF</p>
+                <div class="footer-links">
+                    <a href="mailto:cau.recursos.intef@educacion.gob.es">
+                        <i class="fas fa-envelope"></i> cau.recursos.intef@educacion.gob.es
+                    </a>
+                    <a href="https://intef.es" target="_blank">
+                        <i class="fas fa-globe"></i> intef.es
+                    </a>
+                </div>
+                <p style="margin-top: 2rem; font-size: 0.8rem; opacity: 0.5;">
+                    Colegio San Juan de la Cruz, León | Pedagogía Digital UNESCO 2025
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Animación de entrada al scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate').forEach(el => observer.observe(el));
+
+        // Navegación por puntos
+        const sections = ['hero', 'section1', 'section2', 'section3', 'section4', 'section5', 'footer'];
+        const navDots = document.querySelectorAll('.nav-dot');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const element = document.getElementById(section);
+                if (element) {
+                    const rect = element.getBoundingClientRect();
+                    if (rect.top <= window.innerHeight / 2) {
+                        current = section;
+                    }
+                }
+            });
+
+            navDots.forEach(dot => {
+                dot.classList.remove('active');
+                if (dot.dataset.section === current) {
+                    dot.classList.add('active');
+                }
+            });
+        });
+
+        navDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const section = document.getElementById(dot.dataset.section);
+                if (section) {
+                    section.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Acordeón
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const wasActive = item.classList.contains('active');
+
+            // Cerrar todos
+            document.querySelectorAll('.accordion-item').forEach(acc => {
+                acc.classList.remove('active');
+            });
+
+            // Abrir el clickeado si no estaba activo
+            if (!wasActive) {
+                item.classList.add('active');
+            }
+        }
+
+        // Partículas decorativas
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // Efecto parallax suave en hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
